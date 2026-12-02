@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Chi tiết sách')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+  <h1>Chi tiết sách</h1>
+  <dl class="panel">
+    <dt>Mã sách</dt><dd th:text="${book.bookCode}"></dd>
+    <dt>Tên sách</dt><dd th:text="${book.name}"></dd>
+    <dt>Tác giả</dt><dd th:text="${book.author}"></dd>
+    <dt>Giá (VND)</dt><dd th:text="${#numbers.formatDecimal(book.price, 1, 'POINT', 0, 'COMMA')}"></dd>
+    <dt>Số lượng tồn</dt><dd th:text="${book.quantity}"></dd>
+  </dl>
+  <div class="actions"><a class="button" th:href="@{/books/{id}/edit(id=${book.id})}">Sửa sách</a><a th:href="@{/books}">Về danh sách</a></div>
+</main>
+</body>
+</html>

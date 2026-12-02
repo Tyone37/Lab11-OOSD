@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Danh sách sách')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <div class="heading"><h1>Danh sách sách</h1><a class="button" th:href="@{/books/new}">Thêm sách</a></div>
+  <p class="success" role="status" th:if="${message}" th:text="${message}"></p>
+  <form method="get" th:action="@{/books}" th:object="${filter}" class="panel">
+    <div class="filters">
+      <label>Tên sách<input th:field="*{name}" maxlength="200"></label>
+      <label>Tác giả<input th:field="*{author}" maxlength="200"></label>
+      <label>Mã sách<input th:field="*{bookCode}" maxlength="200"></label>
+      <label>Giá từ (VND)<input type="number" min="0" step="1" th:field="*{minPrice}"></label>
+      <label>Giá đến (VND)<input type="number" min="0" step="1" th:field="*{maxPrice}"></label>
+      <label>Số lượng từ<input type="number" min="0" step="1" th:field="*{minQuantity}"></label>
+      <label>Số lượng đến<input type="number" min="0" step="1" th:field="*{maxQuantity}"></label>
+    </div>
+    <ul class="error" th:if="${#fields.hasAnyErrors()}"><li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li></ul>
+    <div class="actions"><button type="submit">Tìm kiếm</button><a th:href="@{/books}">Xóa bộ lọc</a></div>
+  </form>
+  <p th:text="|Tìm thấy ${#lists.size(books)} sách|">Số kết quả</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Mã sách</th><th>Tên sách</th><th>Tác giả</th><th>Giá (VND)</th><th>Số lượng</th><th>Thao tác</th></tr></thead>
+      <tbody>
+        <tr th:each="book : ${books}">
+          <td th:text="${book.bookCode}"></td><td th:text="${book.name}"></td><td th:text="${book.author}"></td>
+          <td class="numeric" th:text="${#numbers.formatDecimal(book.price, 1, 'POINT', 0, 'COMMA')}"></td>
+          <td class="numeric" th:text="${book.quantity}"></td>
+          <td class="links"><a th:href="@{/books/{id}(id=${book.id})}">Xem</a><a th:href="@{/books/{id}/edit(id=${book.id})}">Sửa</a><a class="danger-text" th:href="@{/books/{id}/delete(id=${book.id})}">Xóa</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(books)}"><td colspan="6" class="empty">Chưa có sách phù hợp.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

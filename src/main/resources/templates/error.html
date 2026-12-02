@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Không thể thực hiện')}"></head>
+<body><header th:replace="~{layout :: header}"></header>
+<main class="narrow"><h1 th:text="${status == 404 ? 'Không tìm thấy trang hoặc sách.' : 'Không thể thực hiện yêu cầu.'}"></h1>
+<p>Vui lòng quay lại danh sách và thử lại.</p><a th:href="@{/books}">Về danh sách sách</a></main></body>
+</html>

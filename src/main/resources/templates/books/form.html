@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${title})}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+  <h1 th:text="${title}"></h1>
+  <form method="post" th:action="@{${action}}" th:object="${bookForm}" class="panel">
+    <ul class="error" th:if="${#fields.hasAnyErrors()}"><li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li></ul>
+    <label>Mã sách<input th:field="*{bookCode}" required maxlength="40" autocomplete="off"></label>
+    <label>Tên sách<input th:field="*{name}" required maxlength="200"></label>
+    <label>Tác giả<input th:field="*{author}" required maxlength="200"></label>
+    <label>Giá (VND)<input type="number" th:field="*{price}" required min="1" max="999999999999" step="1"></label>
+    <label>Số lượng tồn<input type="number" th:field="*{quantity}" required min="0" max="1000000000" step="1"></label>
+    <div class="actions"><button type="submit">Lưu sách</button><a th:href="@{/books}">Hủy</a></div>
+  </form>
+</main>
+</body>
+</html>

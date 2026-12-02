@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Xóa sách')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+  <h1>Xóa sách</h1>
+  <div class="panel">
+    <p>Bạn muốn xóa sách <strong th:text="${book.name}"></strong> (<span th:text="${book.bookCode}"></span>)?</p>
+    <p>Thông tin sách và số lượng tồn sẽ được xóa.</p>
+    <form method="post" th:action="@{/books/{id}/delete(id=${book.id})}" class="actions">
+      <button class="danger" type="submit">Xác nhận xóa</button><a th:href="@{/books}">Hủy</a>
+    </form>
+  </div>
+</main>
+</body>
+</html>
